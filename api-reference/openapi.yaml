@@ -636,6 +636,32 @@ paths:
             application/x-nzb:
               schema: { type: string, format: binary }
 
+  /torznab/api:
+    get:
+      tags: [Search & availability]
+      summary: Torznab indexer
+      description: >
+        Exposes Torrin's torrent search as a Torznab indexer for Prowlarr, Jackett,
+        and the *arr apps. Add as a "Generic Torznab" indexer with base URL
+        `/torznab` and your Torrin API key. Returns a Torznab RSS/XML feed of magnets
+        (or caps XML). Cached releases are tagged and ranked first. Requires any paid
+        plan; the operator must set COMET_URL to enable it.
+      operationId: torznab
+      parameters:
+        - { name: t, in: query, required: true, description: "Function: caps, search, tvsearch, or movie.", schema: { type: string, enum: [caps, search, tvsearch, movie] } }
+        - { name: apikey, in: query, description: "Your Torrin API key (required for search; not needed for caps).", schema: { type: string } }
+        - { name: q, in: query, description: "Text query (search).", schema: { type: string } }
+        - { name: imdbid, in: query, description: "IMDb id, digits only (tvsearch/movie).", schema: { type: string } }
+        - { name: season, in: query, schema: { type: integer } }
+        - { name: ep, in: query, schema: { type: integer } }
+        - { name: limit, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: Torznab RSS/XML feed of magnets, or capabilities XML for t=caps.
+          content:
+            application/rss+xml:
+              schema: { type: string }
+
   # ---------------- Debrid keys (BYOK) ----------------
   /api/rd/credentials:
     get: { tags: [Debrid keys], summary: Get RealDebrid key status, operationId: getRdCreds, responses: { "200": { $ref: "#/components/responses/CredStatus" } } }

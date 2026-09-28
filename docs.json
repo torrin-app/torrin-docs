@@ -127,6 +127,7 @@
               "POST /api/usenet/grab",
               "GET /newznab/api",
               "GET /newznab/getnzb",
+              "GET /torznab/api",
               "GET /api/{provider}/library",
               "GET /api/hdencode/search",
               "GET /api/scenerls/search"

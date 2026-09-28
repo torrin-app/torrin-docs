@@ -56,6 +56,16 @@ for the instant "is it cached" probe and can be left empty.
 | `INDEXER_GRAB_USER_AGENT` | Fallback User-Agent for NZB grabs (default `SABnzbd/5.0.4`). Some indexers block unknown agents. |
 | `SONARR_USER_AGENT` / `RADARR_USER_AGENT` | Grab User-Agent by category when the indexer's grab UA is blank: TV uses Sonarr, movies use Radarr (defaults `Sonarr/4.0.15.2941` / `Radarr/5.26.2.10099`). |
 
+## Torrent search (optional)
+
+Enables the [Torznab indexer](/self-hosting/search-indexer) endpoint. Without
+these, `/torznab` returns "not available".
+
+| Variable | Description |
+|---|---|
+| `COMET_URL` | Base URL of the addon that backs torrent search (e.g. `https://addon.torrin.app`). |
+| `COMET_SEARCH_KEY` | Shared secret the addon validates on search requests. Must match the addon's `TORZNAB_API_KEY`. |
+
 ## BYOS OAuth (optional)
 
 Only needed if users will connect a cloud provider. See [BYOS](/self-hosting/byos).
