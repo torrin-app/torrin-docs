@@ -245,6 +245,12 @@
             ]
           },
           {
+            "group": "Reseller",
+            "pages": [
+              "api-reference/reseller"
+            ]
+          },
+          {
             "group": "Wallet",
             "pages": [
               "GET /api/wallet",
