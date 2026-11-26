@@ -568,9 +568,14 @@ paths:
         - { name: ep, in: query, description: "Episode number (pass with imdb and season)", schema: { type: integer } }
         - { name: offset, in: query, description: "Pagination offset", schema: { type: integer } }
         - { name: limit, in: query, description: "Max results (capped at 100)", schema: { type: integer, maximum: 100 } }
+        - { name: source, in: query, description: "Scope to one indexer id (from a result's source field, or GET /api/usenet/indexers). Also returns raw results for that indexer without cross-indexer dedup.", schema: { type: string } }
+        - { name: dedup, in: query, description: "Set to false to return raw per-indexer results without the title+size dedup.", schema: { type: boolean } }
       responses:
         "200":
-          description: Indexer results.
+          description: >-
+            Indexer results. Response headers X-Offset, X-Limit and
+            X-Result-Count report the current page so clients can page by
+            incrementing offset by the result count.
           content:
             application/json:
               schema: { type: array, items: { type: object, additionalProperties: true } }
