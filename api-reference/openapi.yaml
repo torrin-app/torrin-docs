@@ -600,6 +600,37 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/Job" }
 
+  /api/usenet/stream:
+    post:
+      tags: [Search & availability]
+      summary: Stream a Usenet result
+      description: >-
+        Mints a signed stream link for a single-video Usenet release so it can be
+        played while it downloads. Requires Usenet streaming enabled in settings;
+        packed/multi-file releases return 422 (grab them instead). Identify the
+        release the same way as grab: id + source, or nzb_url.
+      operationId: usenetStream
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: string }
+                source: { type: string, description: "The indexer id from the search result." }
+                nzb_url: { type: string }
+                category: { type: string }
+      responses:
+        "200":
+          description: A signed stream link.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "403": { description: Usenet streaming not enabled, or usenet not on your plan. }
+        "422": { description: Release can't be streamed (packed/multi-file); grab it instead. }
+
   /newznab/api:
     get:
       tags: [Search & availability]

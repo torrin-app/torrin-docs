@@ -125,6 +125,7 @@
               "POST /api/scrape",
               "GET /api/usenet/search",
               "POST /api/usenet/grab",
+              "POST /api/usenet/stream",
               "GET /newznab/api",
               "GET /newznab/getnzb",
               "GET /torznab/api",
