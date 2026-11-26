@@ -22,8 +22,16 @@ Each has `GET` (status), `POST` (set), `DELETE` (remove), and a test call
 Once both are set:
 
 ```bash
-# search the indexer
+# search the indexer (movie)
 curl "https://api.torrin.app/api/usenet/search?imdb=tt1234567" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+
+# a specific episode: pass imdb + season + ep (results are filtered to it)
+curl "https://api.torrin.app/api/usenet/search?imdb=tt1234567&season=1&ep=2" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+
+# free-text search instead of an imdb id
+curl "https://api.torrin.app/api/usenet/search?q=some.release.name" \
   -H "Authorization: Bearer YOUR_API_KEY"
 
 # grab a result → it becomes a job

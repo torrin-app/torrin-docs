@@ -555,12 +555,19 @@ paths:
     get:
       tags: [Search & availability]
       summary: Search Usenet
-      description: Searches the configured Usenet indexer. Requires an indexer to be set.
+      description: >-
+        Searches the configured Usenet indexer. Requires an indexer to be set.
+        Pass either imdb or q. For a specific episode, pass imdb with season and
+        ep (results are filtered to that episode); imdb alone searches a movie.
       operationId: usenetSearch
       parameters:
-        - { name: imdb, in: query, schema: { type: string } }
+        - { name: imdb, in: query, description: "IMDb id, e.g. tt1234567 (use this or q)", schema: { type: string } }
+        - { name: q, in: query, description: "Free-text query (use this or imdb)", schema: { type: string } }
+        - { name: title, in: query, description: "Optional title hint to improve matching", schema: { type: string } }
         - { name: season, in: query, schema: { type: integer } }
-        - { name: episode, in: query, schema: { type: integer } }
+        - { name: ep, in: query, description: "Episode number (pass with imdb and season)", schema: { type: integer } }
+        - { name: offset, in: query, description: "Pagination offset", schema: { type: integer } }
+        - { name: limit, in: query, description: "Max results (capped at 100)", schema: { type: integer, maximum: 100 } }
       responses:
         "200":
           description: Indexer results.
