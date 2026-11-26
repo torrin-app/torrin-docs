@@ -628,8 +628,8 @@ paths:
           content:
             application/json:
               schema: { type: object, additionalProperties: true }
-        "403": { description: Usenet streaming not enabled, or usenet not on your plan. }
-        "422": { description: Release can't be streamed (packed/multi-file); grab it instead. }
+        "403": { description: "Usenet streaming not enabled, or usenet not on your plan." }
+        "422": { description: "Release can't be streamed (packed/multi-file); grab it instead." }
 
   /newznab/api:
     get:
