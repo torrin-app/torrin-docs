@@ -117,3 +117,39 @@ Grabs count against your plan's limits (concurrent jobs, monthly ingest, cold
 pulls) just like any other Torrin download. A busy *arr library can burn through
 those quickly.
 </Warning>
+
+## On-demand mode (don't download until it's played)
+
+With **on-demand** enabled, Torrin doesn't download a grab up front. It
+registers a **stub** the *arr app can import immediately, and the real download
+only starts **when someone plays the file** — streaming straight away while it
+pulls. This lets you build a huge Sonarr/Radarr library without blowing your
+monthly quota: you only spend on what's actually watched.
+
+Enable it per account in **Settings** (paid plans only; currently Usenet grabs).
+
+For imports to stay instant (and *not* secretly download the whole file), the
+*arr app must be set up so it only ever **links** the stub, never reads it:
+
+<Steps>
+  <Step title="Use hardlinks, not copy">
+    In Sonarr/Radarr **Media Management**, enable **Use Hardlinks instead of
+    Copy**. A copy reads the whole file and forces a full download.
+  </Step>
+  <Step title="One unified mount">
+    Mount Torrin's WebDAV once and reach both the download path and the library
+    through that single mount. Separate `/downloads` and `/media` volumes turn
+    every import into a full copy, even on the same disk.
+  </Step>
+  <Step title="Disable media analysis">
+    Turn off intro detection, thumbnail generation, and deep file analysis in
+    the *arr app and your media server. Those read the whole file and would
+    trigger a full download before anyone presses play.
+  </Step>
+</Steps>
+
+<Note>
+Quota is charged **on play**, not on add — fairer, since you pay for what you
+watch. Multi-file packs and torrent grabs aren't on-demand yet; those still
+download on grab.
+</Note>
